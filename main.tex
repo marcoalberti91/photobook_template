@@ -4,6 +4,7 @@
 \usepackage{geometry}
 \usepackage{placeins} % Package for managing images
 \usepackage{fancyhdr} % Package for page header and footer customization
+\usepackage{pdfpages} % Include external PDF pages (e.g. a cover designed elsewhere)
 
 % Set the page dimensions: 216x303 mm
 \geometry{
@@ -43,6 +44,9 @@
 % Create the first page with title, author, date
 %\maketitle
 
+% Optional: external cover PDF (e.g. exported from the print service editor)
+\includepdf[pages=-,fitpaper]{copertina.pdf}
+\input{sections/cover} % Title page + table of contents
 \include{sections/day1}
 \include{sections/day2}
 
