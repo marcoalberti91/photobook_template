@@ -347,7 +347,7 @@ class Handler(BaseHTTPRequestHandler):
         m = re.search(r'\\textit\{([^}]+)\}', header)
         if m: r["description"] = tex_unescape(m.group(1).strip())
 
-        r["portrait_images"] = re.findall(r'\\portraitLargeMargin\{([^}]+)\}', header)
+        r["portrait_images"] = re.findall(r'\\(?:landscape|portrait)LargeMargin\{([^}]+)\}', header)
 
         # text block: after \noindent DATE \newline \newline
         m = re.search(r'\\noindent\s+(.*?)\\newline\s*\\newline\s*\n(.*?)$', header, re.DOTALL)
@@ -406,7 +406,7 @@ class Handler(BaseHTTPRequestHandler):
                     f"\\end{{figure}}\n\n")
 
         if portraits:
-            hdr += "\n".join(f"\\portraitLargeMargin{{{p}}}" for p in portraits) + "\n\n"
+            hdr += "\n".join(f"\\landscapeLargeMargin{{{p}}}" for p in portraits) + "\n\n"
 
         if raw_text:
             paras = [tex_escape(p.strip()) for p in raw_text.split("\n\n") if p.strip()]

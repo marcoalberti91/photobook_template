@@ -32,6 +32,7 @@ photobook_template/
 │   ├── commands_6img.tex       # Layout for 6 images per page
 │   └── commands_8img.tex       # Layout for 8 images per page
 ├── sections/                   # Content sections
+│   ├── cover.tex               # Title page + table of contents (SOMMARIO)
 │   ├── giorno1.tex             # First section/day
 │   └── giorno2.tex             # Second section/day
 └── images/                     # Image assets
@@ -85,6 +86,7 @@ The following packages are automatically included and should be part of your LaT
 - **fancyhdr** - Header and footer customization
 - **adjustbox** - Image adjustments and trimming
 - **natbib** - Bibliography management
+- **pdfpages** - Inclusion of an external cover PDF (optional)
 
 ## Installation & Setup
 
@@ -183,6 +185,16 @@ Edit the files in the `sections/` directory to add your content. For example, in
 ```
 
 ### 3. Use Layout Macros
+Single-image layouts (`macros/commands_1img.tex`):
+- `\landscapeLargeMargin{path}` - Full text width, normal margins
+- `\landscapeLargeMarginCentered{path}` - As above, alone on the page and vertically centered
+- `\landscapeThinMargin{path}` - Full width with thin (1.1cm) margins
+- `\landscapeThinMarginCentered{path}` - Thin margins, alone on the page and vertically centered
+- `\portraitHalfPage{path}` - Portrait image at ~55% of the text width
+- `\portraitFullscreen{path}`, `\splitImageLeft{path}`, `\splitImageRight{path}` - Full-bleed layouts
+
+`\portraitLargeMargin` / `\portraitThinMargin` are kept as aliases of the `landscape*` versions.
+
 Available commands for different image layouts:
 - `\OneImage{path}` - Single image layout
 - `\TwoImages{path1}{path2}` - Two images side-by-side
